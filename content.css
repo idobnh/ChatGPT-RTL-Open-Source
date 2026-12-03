@@ -41,21 +41,24 @@
   transform: scaleX(-1);
 }
 
-html[data-chat-direction="ltr"] #prompt-textarea,
-html[data-chat-direction="ltr"] [data-message-author-role] .markdown,
-html[data-chat-direction="ltr"] [data-message-author-role] .whitespace-pre-wrap {
-  direction: ltr !important;
-  text-align: start !important;
+html[data-chat-direction="ltr"] {
+  --chat-direction-toggle-direction: ltr;
 }
 
-html[data-chat-direction="rtl"] #prompt-textarea,
-html[data-chat-direction="rtl"] [data-message-author-role] .markdown,
-html[data-chat-direction="rtl"] [data-message-author-role] .whitespace-pre-wrap {
-  direction: rtl !important;
-  text-align: start !important;
+html[data-chat-direction="rtl"] {
+  --chat-direction-toggle-direction: rtl;
 }
 
-html[data-chat-direction] [data-message-author-role] :is(
+/* Some replies set their own direction on individual Markdown blocks. */
+html[data-chat-direction] [data-chat-direction-editor],
+html[data-chat-direction] :is([data-virtualized-turn], [data-content-search-turn-key], [data-message-author-role], [data-turn="assistant"], [data-turn="user"])
+  :is(.markdown, .prose, .whitespace-pre-wrap, [data-message-content], div[dir], p, h1, h2, h3, h4, h5, h6, blockquote, ul, ol, li, dl, dt, dd):not(:where(pre, pre *, code, code *, .katex, .katex *, math, math *)) {
+  direction: var(--chat-direction-toggle-direction) !important;
+  text-align: start !important;
+  unicode-bidi: normal !important;
+}
+
+html[data-chat-direction] :is([data-virtualized-turn], [data-content-search-turn-key], [data-message-author-role], [data-turn="assistant"], [data-turn="user"]) :is(
   pre,
   code,
   kbd,

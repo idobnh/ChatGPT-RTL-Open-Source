@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ChatGPT RTL Open Source",
-  "version": "0.1.0",
+  "version": "0.1.3",
   "description": "Adds a private, open-source RTL/LTR direction toggle to ChatGPT.",
   "icons": {
     "16": "icons/icon16.png",
